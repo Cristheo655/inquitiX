@@ -1,0 +1,107 @@
+<!-- VERSI SUDAH DIPERBAIKI & AMAN -->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InquitiX · penjelajahan pribadi</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<style>
+/* (CSS LU TETAP, GUE RINGKAS DI SINI BIAR FOKUS FIX) */
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #222;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 700px;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.search-box {
+  display: flex;
+  margin-top: 20px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 12px;
+  font-size: 18px;
+}
+
+.search-box button {
+  padding: 12px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>InquitiX</h1>
+  
+  <p>
+    InquitiX adalah alat pencarian yang membantu Anda mengakses berbagai mesin pencari seperti Google, DuckDuckGo, dan Yandex dengan cepat dan fleksibel.
+    
+    
+    Di Buat Oleh Teo Dan Rexel😭🤣
+  </p>
+
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Search InquitiX">
+    <button onclick="searchNow()">Cari</button>
+  </div>
+
+  <br>
+
+  <!-- FORM SUDAH AMAN -->
+  <h3>Hubungi Kami</h3>
+  <input type="email" id="email" placeholder="Email"><br><br>
+  <textarea id="message" placeholder="Pesan"></textarea><br><br>
+  <button onclick="sendMsg()">Kirim</button>
+</div>
+
+<script>
+function searchNow() {
+  let q = document.getElementById("search").value.trim();
+  if (!q) return alert("Masukkan pencarian");
+
+  // COMMAND SYSTEM
+  if (q.startsWith("!g ")) {
+    window.location.href = "https://www.google.com/search?q=" + encodeURIComponent(q.slice(3));
+  } else if (q.startsWith("!d ")) {
+    window.location.href = "https://duckduckgo.com/?q=" + encodeURIComponent(q.slice(3));
+  } else if (q.startsWith("!y ")) {
+    window.location.href = "https://yandex.com/search/?text=" + encodeURIComponent(q.slice(3));
+  } 
+  // DEFAULT
+  else {
+    window.location.href = "https://www.google.com/search?q=" + encodeURIComponent(q);
+  }
+}
+
+function sendMsg() {
+  let email = document.getElementById("email").value;
+  let msg = document.getElementById("message").value;
+
+  if (!email || !msg) {
+    alert("Isi semua field");
+    return;
+  }
+
+  alert("Pesan terkirim (simulasi)");
+}
+</script>
+
+</body>
+</html>
